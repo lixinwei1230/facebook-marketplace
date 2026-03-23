@@ -12,7 +12,7 @@ Use this skill to turn item photos and notes into Marketplace listings, then pos
 1. Identify the item from the user's photos and notes.
 2. Estimate a fair resale range.
 3. Draft a title, price, condition, category, and description.
-4. Create one listing JSON file per item. See `references/listing-schema.md`.
+4. Create one listing JSON file per item. See `references/listing-schema.md`. Default to `hideFromFriends: true` and `pickupMethod: "Door pickup"` unless the user asks for something else.
 5. Run `scripts/marketplace-post.mjs` from a local working directory that has:
    - Playwright installed
    - a reusable Chromium profile directory

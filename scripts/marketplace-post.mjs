@@ -85,12 +85,16 @@ async function clickIfFound(page, locators, label, options = {}) {
 }
 
 async function clearAndType(locator, value) {
-  await locator.click({ timeout: 8000 });
+  await locator.click({ timeout: 8000, force: true }).catch(async () => {
+    await locator.focus().catch(() => {});
+  });
   const tag = (await locator.evaluate(el => el.tagName).catch(() => '') || '').toLowerCase();
   const contentEditable = await locator.evaluate(el => el.isContentEditable).catch(() => false);
   if (tag === 'input' || tag === 'textarea') {
-    await locator.fill('');
-    await locator.type(String(value), { delay: 10 });
+    await locator.fill('', { force: true }).catch(() => {});
+    await locator.fill(String(value), { force: true }).catch(async () => {
+      await locator.type(String(value), { delay: 10 });
+    });
     return;
   }
   if (contentEditable) {
@@ -99,7 +103,7 @@ async function clearAndType(locator, value) {
     await locator.type(String(value), { delay: 10 });
     return;
   }
-  await locator.fill(String(value)).catch(async () => {
+  await locator.fill(String(value), { force: true }).catch(async () => {
     await locator.type(String(value), { delay: 10 });
   });
 }
@@ -368,15 +372,16 @@ async function main() {
     if (postNow) {
       publishClicked = true;
       console.log('Publish click attempted.');
-      await page.waitForTimeout(2500);
+      await page.waitForTimeout(2000);
       await snapshot(page, `after-publish-click-${step}`);
       break;
     }
 
+    await choosePickupMethod(page, listing.pickupMethod);
     const nextClicked = await clickEnabled(page, ['Next'], 'Next');
     if (nextClicked) {
       step += 1;
-      await page.waitForTimeout(2500);
+      await page.waitForTimeout(1800);
       await snapshot(page, `after-next-${step}`);
       continue;
     }

@@ -21,7 +21,8 @@ Use one JSON file per item.
 - `category`: human-friendly category label; the script uses aliases and typeahead
 - `condition`: usually `Good`, `Like new`, or `Fair`
 - `description`: listing body text
-- `hideFromFriends`: boolean
+- `hideFromFriends`: boolean; defaults to `true` if omitted
+- `pickupMethod`: optional; defaults to `Door pickup` if omitted
 - `imagePaths`: array of local image paths
 
 ## Common category hints

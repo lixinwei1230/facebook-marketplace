@@ -71,6 +71,7 @@ Example shape:
   "condition": "Good",
   "description": "Apple AirPods Max in Silver, fully functional and in good condition.",
   "hideFromFriends": true,
+  "pickupMethod": "Door pickup",
   "imagePaths": ["./example-photo.jpg"]
 }
 ```
@@ -211,5 +212,8 @@ The hard part is not just clicking buttons. The real value is the reusable workf
 - grouping item photos
 - mapping human-friendly categories to Marketplace UI
 - recovering when Facebook changes the flow
+
+That is exactly the kind of job an OpenClaw skill is good at.
+acebook changes the flow
 
 That is exactly the kind of job an OpenClaw skill is good at.
