@@ -121,6 +121,36 @@ For many items:
 3. run posting sequentially item by item
 4. reuse the same browser profile for all items
 
+## What to tell OpenClaw
+
+These example prompts are the fastest way for another OpenClaw user to get value from this skill.
+
+### Single item
+
+- "Research a fair secondhand Facebook Marketplace price for this item, write the listing, and prepare a listing JSON for the facebook-marketplace skill."
+- "Use the facebook-marketplace skill to identify this item from the photos, suggest a price, and get it ready to post."
+- "Draft a Marketplace listing for this item and run the local Marketplace posting script."
+
+### Multiple items
+
+- "Group these photos into separate Marketplace listings, estimate prices, and prepare one listing JSON file per item."
+- "I am selling a bunch of household items. Group the photos, write titles and descriptions, and get them ready for the facebook-marketplace posting workflow."
+- "Prepare batch Marketplace listings from these photos, then post them one by one using the facebook-marketplace script."
+
+### Debugging / repair
+
+- "The facebook-marketplace script got stuck. Inspect the debug screenshots and HTML, figure out what Facebook changed, patch the workflow, and retry."
+- "Marketplace did not publish the item. Use the debug files to find the missing step and fix the script."
+
+### Good operator notes to include
+
+If the user knows them, these details help a lot:
+- pickup city or neighborhood
+- whether accessories / box / charger are included
+- visible flaws or defects
+- whether they want a quick sale or best price
+- whether they want `Hide from friends` enabled
+
 ## Repo layout
 
 ```text
