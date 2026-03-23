@@ -1,0 +1,11 @@
+{
+  "name": "facebook-marketplace-skill",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "install-browsers": "playwright install chromium"
+  },
+  "dependencies": {
+    "playwright": "^1.53.2"
+  }
+}
