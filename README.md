@@ -81,9 +81,15 @@ Example shape:
 node ./scripts/marketplace-post.mjs ./listing.json
 ```
 
+**Important first-run note:**
+On the first run, the script creates a fresh persistent Chromium profile in `./browser-profile/`.
+You must log into Facebook inside that browser profile before Marketplace posting will work.
+After that, later runs can reuse the same login.
+
 The script will:
 - open a persistent Chromium profile
 - reuse your Facebook login if present
+- pause so you can log in on the first run if needed
 - open Marketplace create-item flow
 - upload images
 - fill title, price, category, condition, and description
